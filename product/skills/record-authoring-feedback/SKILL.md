@@ -6,7 +6,7 @@ description: Zapíše nebo ověří strukturovaný Authoring Feedback Event pro 
 # Record authoring feedback
 
 Tato dovednost je společný zapisovací adaptér Repository Foundation. Význam eventu,
-identitu capability a počítání určuje kontrakt FCL `authoring-feedback-event-v1`;
+identitu capability a počítání určuje kontrakt FCL `authoring-feedback-event-v1.1`;
 vrstvové produkty dodávají pouze své feedback profily a doménovou interpretaci.
 
 1. Urči klientský projekt, jeden stabilní `run_id` a účel běhu. Odkazuj na existující
@@ -40,3 +40,21 @@ python tools/authoring-feedback/authoring_feedback.py scan <projekt>
 
 Pokud cílový host nemá zapisovací adaptér, připrav validní event jako návrh a transparentně
 uveď, že nebyl uložen. Nevytvářej náhradní `0.6`; Repository Foundation je mimo A–E / 1–6.
+
+## Uzavření nového běhu
+
+Načti `fcl/references/authoring-feedback-lifecycle.md` z připnuté sestavy. Pro nové
+eventy použij v1.1 a kumulativní checkpoint. Před zápisem porovnej návrh s průběhem:
+vrácené opravy, neúspěšné pokusy a rozpory výsledku s artefakty/metadaty nesmějí
+zmizet. Lokální evidence refs jsou relativní ke kořeni projektu; Markdown odkazy
+v denním logu uprav pro složku logu. Změněné soubory nepřebírej z celého Git diffu.
+
+Po zápisu ověř `check-completion <projekt> --run-id <id> --event <event.json>` a do
+předání uveď event ID a log. Bez adaptéru uchovej validní návrh a překážku zápisu;
+absence lidské známky není překážka. Kontrola návrhu nenahrazuje nezávislý trace.
+
+Pro vyhodnocení více projektů použij `collect <projekt-1> <projekt-2> --store
+<privatni-slozka>/feedback.sqlite` a `report --store <cesta>`. Import je offline,
+explicitní a idempotentní; databázi drž mimo produkt a veřejný Git. Neimportuj další
+projekty ani nic neodesílej bez odpovídajícího zadání. Podrobné příkazy a význam
+metrik jsou v `tools/authoring-feedback/README.md` z kořene Foundation produktu.

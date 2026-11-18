@@ -86,3 +86,12 @@ projektového obsahu a šablony, idempotenci, aktualizaci z připnutého digestu
 konflikt i s force, neznámé layouty, omezení profilu, poškozený manifest, odmítnutí
 symlinků a rollback po chybě zápisu. Syntetické fixture nejsou projektové piloty.
 Test vyhledávání zachovává AND/OR a normalizaci diakritiky. Žádný test nevolá cloud.
+
+## Feedback v1.1 a lokální cache
+
+`test_authoring_feedback.py` navíc ověřuje kumulativní checkpointy bez násobení
+čítačů, poškozený blok, striktní lidský rating, oddělený detection/recovery kredit,
+neuzavřená metadata při OK výsledku, neuložený event, chybějící lokální evidenci,
+idempotentní víceprojektový sběr, konflikty identity a rollback celé importní dávky.
+Všechny fixture jsou syntetické, SQLite i logy žijí jen v TemporaryDirectory.
+Test není modelovou acceptance ani mutujícím testem skutečného Replicatoru.
