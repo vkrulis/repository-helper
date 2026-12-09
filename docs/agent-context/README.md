@@ -1,5 +1,10 @@
 # Agent context
 
+- [Povinná příprava vydání Implementeru](../../../Flexideo-orchestrator/docs/agent-context/implementer-distribution-release.md)
+  — Repository Foundation je jedním ze sedmi zdrojových produktů. Po významné změně
+  produktu se ve stejné práci přes Orchestrátor aktualizuje lokální sestava i
+  filtrovaný distribuční produkt pro Updater.
+
 Rychlý podklad pro týmové předání: [Praktické zásady práce ve VS Code a repozitářích](prakticke-zasady-prace-ve-vscode-a-repozitarich.md).
 
 Tato složka obsahuje autoritativní znalosti potřebné pro pochopení a údržbu Repository Skills.

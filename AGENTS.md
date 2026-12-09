@@ -46,6 +46,18 @@ a pět vrstev A–E a atomicky nahradí celý spravovaný obsah. Ruční dílč�
 do instalace je zakázáno. Aktualizaci provádějte mezi relacemi a další práci nad
 instalovaným produktem začněte v novém chatu načtením aktuálního `AGENTS.md`.
 
+## Povinná příprava distribučního vydání Implementeru
+
+Po každé dokončené významné (materiální) změně `product/` proveďte po validacích
+ve stejné práci a před předáním také přípravu filtrovaného produktu pro Updater.
+Nečekejte na samostatný požadavek; samotná aktivace lokální sestavy nestačí.
+Společný postup vyvolejte přes řídící [Orchestrátor](../Flexideo-orchestrator/docs/agent-context/implementer-distribution-release.md):
+nejprve úplná lokální sestava, potom builder Updateru `--product-only`, ověření
+a vystavení celého `../../local-products/flexideo-implementer-distribution/product`
+se zálohou. Původní `default.zip` a `default.xml` zůstávají zachované.
+Orchestrátor řídí dokončení; Updater vlastní filtr, distribuční lock a následnou
+publikaci. Do logu uveďte obě assembly ID a skutečný stav přípravy a publikace.
+
 ## Repository capability: client-project
 
 Klientský projekt je nadřazený implementační celek. Existující Flexideo Project Memory
