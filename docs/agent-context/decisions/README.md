@@ -21,6 +21,11 @@ Použijte skill `maintain-decision-records`. Každý vznik nebo změnu stavu ADR
 - Přijatý nebo odmítnutý záznam významově nepřepisujte.
 - Změnu rozhodnutí zachyťte novým ADR a oba záznamy vzájemně propojte poli `Nahrazuje` a `Nahrazeno`.
 
+## Pracovní historie
+
+- [ADR-0017](0017-contributor-scoped-work-logs.md) — proposed; vyhodnocení denních
+  logů podle účtu přispěvatele, zachování výchozích logů a postupné zavedení do Implementeru.
+
 ## Dokumentační capability
 
 - [ADR-0015](0015-project-documentation-runtime-ownership.md) — accepted; projektový Docusaurus runtime a builder vlastní Orchestrátor, Helper distribuuje jen projektové skills a read-only nástroje.
