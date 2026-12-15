@@ -13,6 +13,8 @@ description: Vstupní skill produktu Repository Foundation. Rozpozná typ a stav
    `migrate-repository-structure`.
 4. Pro klientský repozitář použij `maintain-client-project-dimension`. Project Memory je
    jeho analytická podmnožina; nevytvářej vedle ní `docs/project/` ani druhou Current Truth.
+   Běžná práce patří přímo na `main` sledující `origin/main`; trvalý `develop` by vytvořil
+   druhé místo pravdy.
 5. Instaluj jen capability potřebné pro aktuální fázi. Nabídky, dokumentace, inventáře,
    testování a Product Repository Sync nejsou automaticky součástí každého projektu.
 6. Použij `tools/agent-infrastructure/repository_architecture.py` pro audit, instalaci

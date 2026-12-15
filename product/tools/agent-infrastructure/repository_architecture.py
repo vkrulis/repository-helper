@@ -303,7 +303,9 @@ CAPABILITY_RULES["client-project"] = (
     "ignorujte Gitem. Kontrakt authoring-tools určuje FLEXIDEO_AUTH_MODE "
     "(http-basic|http-form|http-oauth), FLEXIDEO_SOLVE_AUTH_MODE (http-basic|oauth-bearer) "
     "a volitelnou FLEXIDEO_LOGIN_URL; OAuth vyžaduje explicitní transport. "
-    "Bezpečnou /login URL zachovejte; mechanismy automaticky nepřevádějte.",
+    "Bezpečnou /login URL zachovejte; mechanismy automaticky nepřevádějte. "
+    "Běžnou práci klientského projektu commitujte přímo do `main` sledující `origin/main`; "
+    "pomocné větve jsou dočasné a před push ověřte aktuální vzdálený head.",
 )
 
 CAPABILITY_RULES["missions"] = (

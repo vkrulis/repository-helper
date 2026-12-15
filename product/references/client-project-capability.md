@@ -90,8 +90,10 @@ automaticky přepisovat typ profilu nebo odstraňovat bezpečnou `/login` URL.
 6. Každé dlouhodobé rozhodnutí zapisujte jako ADR s globálním číslem a `Scope`. Konečné číslo
    přidělte při integraci do sdílené větve; návrh může mít pracovní název, aby paralelní autoři
    nevytvořili kolizi.
-7. Každou materiální změnu commitujte společně s příslušným logem. `develop` je integrační větev;
-   paralelní práce se má integrovat přes samostatný commit nebo review.
+7. Každou materiální změnu commitujte společně s příslušným logem. Běžná práce klientského
+   projektu probíhá přímo v `main` sledující `origin/main`; ta je jediným místem pravdy.
+   Pomocnou větev použijte jen dočasně pro větší změnu a integrujte ji zpět do `main`.
+   Před push načtěte origin a ověřte, že se vzdálená větev neposunula.
 
 ## Validace
 

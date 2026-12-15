@@ -85,6 +85,9 @@ pevnou runtime cestou nedělte ani nekopírujte podle epiků.
    závislost, kompatibilitu a konkrétní výsledek. Nekopírujte jejich znalost ani runtime.
 8. U architektonicky významné volby použijte `maintain-decision-records`; po každé materiální
    změně použijte `maintain-work-log`.
+9. Běžnou práci klientského projektu commitujte přímo do `main` sledující `origin/main`.
+   Pomocnou větev použijte jen dočasně a po integraci zachovejte `main` jako jediné
+   místo pravdy. Před push ověřte aktuální vzdálený head.
 
 ## Bezpečnost a předání
 

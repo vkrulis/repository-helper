@@ -65,7 +65,9 @@ rozpoznaná podle `project.yaml` a `.project-memory/` je pouze jeho analytickou 
 kterou zakládá MCP a verzovaná šablona. Helper doplňuje neanalytický klientský obal podle
 `product/references/client-project-memory-compatibility.md`: jeden `definitions/` strom,
 technické vstupy v `resources/` a provozní capability. Kořenové `artifacts/` v Project
-Memory nematerializujte; cestu výstupů určuje kontrakt jejich producenta. Nevytvářejte
+Memory nematerializujte; cestu výstupů určuje kontrakt jejich producenta. Běžná práce
+klientských projektů patří přímo do `main` sledující `origin/main`; pomocné větve jsou
+dočasné a před push se ověřuje aktuální vzdálený head. Nevytvářejte
 v ní druhé `docs/project/`, mise ani globální analytický ADR registr; Current Truth zůstává
 v kontraktu Project Memory.
 
