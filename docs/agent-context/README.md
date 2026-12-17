@@ -19,6 +19,10 @@ Neobsahuje definice konkrétních agentů ani podrobné provozní postupy. Ty pa
 
 ## Obsah
 
+- [Projektová dokumentace po změně — integrační handoff 16. 12. 2026](project-documentation-handoff-20261216.md) — potvrzený směr, vlastníci, mise a zbývající produktové sladění.
+
+- [Doplnění dokumentace 14 implementačních projektů](implementation-documentation-completion.md) — revize Confluence z 11. 12. 2026, vlastnictví interní agendy v HW-system a zbývající mezery.
+
 - [Aktivace Flexideo Implementátora](flexideo-implementer-capability.md) – přenosný projektový zavaděč, uživatelská registrace umístění a řízená instalace.
 
 - `repository-architecture.md` – cílový model repozitáře.

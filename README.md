@@ -7,6 +7,9 @@ Jediným zdrojem publikovatelného produktu je [`product/`](product/README.md). 
 repozitáře drží interní kontext, ADR, mise, zdrojové podklady a build/release údržbu.
 Kořenový `public/` se nepoužívá.
 
+Stav lokálního doplnění klientských podkladů z Confluence uvádí
+[revize 14 implementačních projektů z 11. 12. 2026](docs/agent-context/implementation-documentation-completion.md).
+
 Balíček vychází z principů:
 
 > **Jedno místo pravdy + volitelný tenký konektor pro zvolenou platformu.**
