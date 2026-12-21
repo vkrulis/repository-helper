@@ -2,7 +2,7 @@
 
 - Stav: accepted target capability
 - Datum: 2026-10-28
-- ADR v historii workspace: ADR-0010
+- ADR v historii workspace: ADR-0010, ADR-0018
 - Skill: `maintain-project-documentation`
 
 ## Účel
@@ -87,18 +87,36 @@ Současně potvrzená produkovaná rodina:
 docs/reference/fdt/
 ~~~
 
-Obsahově navržené budoucí rodiny:
+Cílové společné členění technických referencí:
 
 ~~~text
-docs/reference/application/
-docs/reference/comex/
-docs/reference/usage/
-docs/reference/indexes/
+docs/reference/
+├── fdt/          # Replicator; již produkovaná rodina
+├── tables/       # Intranet; konfigurace přehledů
+├── actions/      # Intranet; konfigurace akcí
+├── processes/    # Intranet; definice procesů
+├── pages/        # COMEX / DocuEdit; definice stránek
+└── FDI.sqlite    # připravovaný odvozený index elementů a vazeb
 ~~~
 
-Tyto čtyři rodiny se **nevydávají za implementované**. Zdrojový ADR-0027 i Replicator
-ADR-0046 jsou proposal-stage; před přijetím společného packageru/manifestu mají pilotní
-výstupy zůstat mimo kanonický `docs/reference/`.
+Jednotlivé reference jsou Markdown. `FDI.sqlite` má sloužit k vyhledání vazeb mezi
+elementy napříč rodinami a k výběru relevantních Markdownů pro člověka i agenta.
+Není autorskou definicí ani samostatnou autoritou. Musí být obnovitelný z verzovaných
+referencí či jejich ověřených zdrojových snapshotů, uvádět pokrytí, revize zdrojů
+a stav nevyřešených vazeb. Samotná existence indexu nedokazuje úplné pokrytí.
+
+`tables/`, `actions/`, `processes/`, `pages/` a `FDI.sqlite` jsou cílový návrh,
+nikoli implementovaný balík. Současný Replicator již vlastní vlastní vnitřní členění
+`fdt/`; jeho existující cesty se tímto návrhem nemění. Aktivní část FDI je plánována na Linux VPS vedle zkušebního Flexideo COMEX MCP
+(vývojový repozitář `FCL-pilot`); jeho historická pilotní SQLite není FDI.
+Plánovaná adresa `https://apps.flexideo.cloud/fdi/` má poskytovat ke stažení
+SQLite index jednotlivých aplikací.
+Projektové GitHub repozitáře pod účtem `flexideo` jsou zamýšleným místem pro
+Markdown a případný distribuční snapshot, ale přímý zápis a synchronizace s
+běhovou databází zatím nejsou přijatým kontraktem. Producenti, identitní klíče,
+manifest, refresh a způsob uložení SQLite v Gitu vyžadují navazující kontrakt.
+Zdrojový ADR-0027 i Replicator ADR-0046 jsou proposal-stage; pilotní výstupy mají
+do přijetí těchto kontraktů zůstat mimo kanonický `docs/reference/`.
 
 ### Autority vrstev
 

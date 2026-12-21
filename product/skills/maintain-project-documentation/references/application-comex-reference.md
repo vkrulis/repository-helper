@@ -2,8 +2,8 @@
 
 Tento dokument rozpracovává obsahové požadavky převzaté z
 `client-application-documentation-proposal.md`. Jde o referenci pro návrh, audit,
-pilot a budoucí generátor. Neznamená, že popsané rodiny `docs/reference/application`
-a `docs/reference/comex` už mají implementovaného producenta.
+pilot a budoucí generátory karet v jednotném `docs/reference/`. Mimo `fdt/`
+jejich produkce zatím není implementovaná.
 
 ## 1. Cílový technický pohled
 
@@ -25,37 +25,30 @@ COMEX komponenty / stránky
 
 Business vysvětlení je samostatná kurátorovaná vrstva v `docs/aplikace/`.
 
-## 2. Navržené rodiny generované reference
+## 2. Cílové rodiny společné reference
 
 ~~~text
 docs/reference/
-├── application/
-│   ├── index.md
-│   ├── tree.md
-│   ├── folders/<key>.md
-│   ├── views/<key>.md
-│   ├── tools/<key>.md
-│   ├── actions/<key>.md
-│   ├── processes/<key>.md
-│   └── projections/<key>.md
-├── comex/
-│   ├── index.md
-│   ├── pages/<key>.md
-│   ├── components/<key>.md
-│   ├── modifiers/<key>.md
-│   └── templates/<key>.md
-├── usage/
-│   ├── index.md
-│   ├── settings/<source-key>.md
-│   └── actions/<action-key>.md
-└── indexes/
-    ├── usage/
-    ├── application/
-    └── comex/
+├── fdt/
+├── tables/<stable-key>.md
+├── actions/<stable-key>.md
+├── processes/<stable-key>.md
+├── pages/<stable-key>.md
+└── FDI.sqlite
 ~~~
 
-Tyto cesty jsou návrhový obsah. Před přijetím společného packageru/manifestu je
-kanonicky nevytvářejte; pracovní výstupy patří do stagingu.
+`tables/`, `actions/` a `processes/` odvozuje Intranet; `pages/` COMEX /
+DocuEdit. Vedle karet mohou producenti dodat manifesty a vlastní vnitřní
+indexy podle schváleného kontraktu. FDT již vlastní Replicator a jeho skutečná
+vnitřní cesta je `docs/reference/fdt/fdt/<name>.md`.
+
+Karty složek, nástrojů, projekcí, komponent a šablon popsané níže jsou obsahový
+model. Jejich samostatné cesty zatím nejsou rozhodnuté; mohou být sekcemi karet
+nebo pozdějšími rozšířeními. FDI má indexovat typed relations a cílové Markdown
+dokumenty, aby agent načítal jen relevantní karty. Není zdrojem definic.
+
+Tyto budoucí výstupy před přijetím kontraktů producentů, manifestu a obnovy
+nezakládejte kanonicky; pracovní výsledky patří do stagingu.
 
 ## 3. Stabilní klíče
 

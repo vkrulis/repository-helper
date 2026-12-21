@@ -42,8 +42,10 @@ když mají dohodnutého producenta, manifest/provenance a pravidla refresh.
 
 Dnes je potvrzená rodina `docs/reference/fdt/`.
 
-Rodiny `application/`, `comex/`, `usage/` a `indexes/` jsou návrhový směr.
-Nevytvářejte je ručně jako kanonickou dokumentaci před přijetím packager kontraktu.
+Cílové společné členění reference je `fdt/`, `tables/`, `actions/`,
+`processes/`, `pages/` a připravovaný `FDI.sqlite` jako odvozený vazební index.
+Kromě `fdt/` jde zatím o návrh: nevytvářejte jej ručně jako kanonickou
+dokumentaci před přijetím kontraktů producentů, společného manifestu a refresh pravidel.
 Pracovní pilotní výstup držte ve stagingu mimo `docs/reference/`.
 
 ## 3. Určete zdroj každého tvrzení

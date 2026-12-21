@@ -36,24 +36,12 @@ Historii drží Git a Project Memory.
 
 Zdrojový návrh `client-application-documentation-proposal.md` z 28. 10. 2026 byl
 obsahově zrevidován proti tomuto modelu. Přijímají se jeho významové hranice, identity,
-karty, typed relations, coverage a refresh pravidla. Nepřebírá se však bez dalšího jeho
-pracovní umístění ručního výkladu do `docs/agent-context/application/`, protože v cílovém
-Project Memory modelu už je pro klientskou dokumentaci vyhrazeno `docs/`.
+karty, typed relations, coverage a refresh pravidla. Ruční výklad patří v Project Memory
+přímo do `docs/aplikace/`, nikoli do druhého stromu `docs/agent-context/application/`.
 
-Mapování je:
-
-| Zdrojový návrh | Cílový model Project Memory |
-| --- | --- |
-| ruční funkční výklad `docs/agent-context/application/functions/` | `docs/aplikace/funkce/` |
-| ruční scénáře `docs/agent-context/application/scenarios/` | `docs/aplikace/scenare/` |
-| datová reference FDT | `docs/reference/fdt/` |
-| navržená aplikační reference | budoucí `docs/reference/application/` |
-| navržená prezentační reference | budoucí `docs/reference/comex/` |
-| navržená usage reference | budoucí `docs/reference/usage/` |
-| navržené indexy | budoucí `docs/reference/indexes/` |
-
-Tím se zachová jedna publikovatelná projektová dokumentace a současně nevznikne druhá
-Current Truth v helperovém `docs/agent-context/`.
+Cílové společné členění reference zpřesňuje [ADR-0018](../../../../docs/agent-context/decisions/0018-jednotna-projektova-reference-a-fdi.md).
+Původní návrhové rodiny `application/`, `comex/`, `usage/` a `indexes/` se tím
+nenastavují jako kanonické cesty. Detail jejich technických karet zůstává použitelný.
 
 ## 3. Dvě dokumentační vrstvy v `docs/`
 
@@ -73,28 +61,29 @@ Tato část vysvětluje účel, business význam, scénáře, odpovědnosti, vý
 akceptaci a provozní souvislosti. Ruční text se váže na stabilní identity technických
 prvků, ale při refreshi technické reference se nepřepisuje.
 
-### 3.2 Generované nebo odvozené technické reference
+### 3.2 Jednotná technická reference
 
-Dnes je potvrzená a produkovaná rodina:
-
-~~~text
-docs/reference/fdt/
-~~~
-
-Obsahový návrh dále počítá s rodinami:
+`docs/reference/` soustřeďuje aktuální technické definice z více zdrojových prostředí
+a zpřístupňuje je člověku i AI agentovi. Jednotlivé reference jsou Markdown.
 
 ~~~text
 docs/reference/
-├── application/
-├── comex/
-├── usage/
-└── indexes/
+├── fdt/          # Replicator: definice typů dokumentů
+├── tables/       # Intranet: konfigurace přehledů
+├── actions/      # Intranet: konfigurace akcí
+├── processes/    # Intranet: definice procesů
+├── pages/        # COMEX / DocuEdit: definice stránek
+└── FDI.sqlite    # připravovaný index elementů a vazeb aplikace
 ~~~
 
-Tyto rodiny jsou **návrh k implementaci, nikoli současný hotový kontrakt**. Dokud jejich
-producenti, společný packager a manifest nepotvrdí formát, nevytvářejte je ručně jako
-kanonickou reference. Pilotní nebo pracovní výstupy držte ve stagingu mimo
-`docs/reference/`.
+Příklady jmen karet jsou `tables/4567.md`, `actions/vystavit_fakturu_4568.md`,
+`processes/4565.md` a `pages/4564.md`. Stabilní technická identita se však nesmí
+odvozovat jen z názvu souboru; konkrétní klíče určí kontrakt producenta.
+
+Zatím se produkčně vytváří pouze `fdt/`. Replicator v ní má vlastní vnitřní
+strukturu s `fdt/<name>.md`, manifestem a indexy; návrh ji nepřejmenovává.
+Ostatní rodiny a SQLite jsou cílové. Bez producenta, manifestu, původu, revizí
+a pravidel obnovy se nesmějí vydávat za kanonicky vytvořené. Piloty patří do stagingu.
 
 ## 4. Matice autorit
 
@@ -254,7 +243,7 @@ DAD je databázový obraz, ne nezávislý zdroj návrhu.
 
 Tato oblast je **ručně kurátorovaný výklad aktuální aplikace**. Technické karty, které
 mají být regenerovatelné z instance, patří po implementaci producenta do
-`docs/reference/application/`.
+příslušných rodin `docs/reference/tables/`, `actions/`, `processes/` nebo `pages/`.
 
 Doporučené členění:
 
@@ -288,91 +277,43 @@ Funkce vysvětluje business cíl a používá odkazy na technické identity:
 Scénář je uživatelský nebo provozní průchod konkrétní funkcí. Nemá nahrazovat technickou
 kartu přehledu, akce ani COMEX stránky.
 
-## 9. Technická aplikační reference — návrhový směr
+## 9. Intranetové referenční karty — cílový návrh
 
-Navržená budoucí rodina:
+`tables/`, `actions/` a `processes/` jsou samostatné pohledy na intranetové
+konfigurace. Karty se odvozují z x-itemů, saved settings, registrací, buildů a
+procesních vazeb. U každé karty se zachovává stabilní identita, scope, původ,
+revize zdrojů, čas sběru, coverage a nevyřešené vazby. Jedna hlavička nebo jeden
+XML setting nepředstavují nutně celou funkční entitu.
 
-~~~text
-docs/reference/application/
-├── index.md
-├── tree.md
-├── folders/<key>.md
-├── views/<key>.md
-├── tools/<key>.md
-├── actions/<key>.md
-├── processes/<key>.md
-└── projections/<key>.md
-~~~
+## 10. COMEX stránky — cílový návrh
 
-Má být odvozena z aktuálních hlaviček, settings, registrací a doložených buildů.
-Nesmí se ručně udržovat jako druhý katalog.
+`pages/` obsahuje odvozené karty stránek z COMEX / DocuEdit. Karta rozlišuje
+zdrojovou definici, projekci generátoru, nasazenou CXD a runtime ověření.
+`on_comex=true` samo o sobě nedokazuje existenci stránky ani její viditelnost.
+Obsah a identity karet rozvádí [aplikační a COMEX reference](application-comex-reference.md).
 
-Jedna funkční entita může zahrnovat:
+## 11. FDI — připravovaný společný index
 
-1. x-item hlavičku a předky;
-2. owning saved setting;
-3. linkovaný zdroj settingu;
-4. MTP parent/child;
-5. transformaci nebo akci;
-6. registraci a build;
-7. procesní členství;
-8. access metadata;
-9. projekci do COMEXu.
+`docs/reference/FDI.sqlite` má být obnovitelný vyhledávací a vazební index
+nad celou referenční dokumentací. Příklad dotazu: pro konkrétní element faktury
+najít přehledy, akce, procesy a stránky, které jej používají, a potom načíst jen
+relevantní Markdown karty.
 
-Jeden XML setting nebo jedna hlavička proto nejsou úplnou kartou funkce.
+Index musí zachovat typed relations, identity a původ každé hrany. Rozlišuje
+deklarované použití, odvozenou vazbu a runtime ověření; nevyřešená vazba se
+nesmí změnit na negativní zjištění. Každý dotaz potřebuje scope, stav pokrytí
+a revize zdrojů. FDI není primární autoritou definic ani jejich ruční kopií.
 
-## 10. Technická COMEX reference — návrhový směr
+Aktivní část FDI je plánována na Linux VPS vedle zkušebního Flexideo COMEX MCP
+(vývojový repozitář `FCL-pilot`). Starší pilotní SQLite tohoto repozitáře není
+FDI. `docs/reference/FDI.sqlite` je navržený projektový artefakt/snapshot; jeho
+vztah k běhové databázi na VPS a ke stažitelným SQLite indexům aplikací na
+`https://apps.flexideo.cloud/fdi/` musí určit synchronizační kontrakt. Přímý zápis
+do projektových repozitářů na GitHubu pod účtem `flexideo` je zatím pracovní záměr.
 
-Navržená budoucí rodina:
-
-~~~text
-docs/reference/comex/
-├── index.md
-├── pages/<key>.md
-├── components/<key>.md
-├── modifiers/<key>.md
-└── templates/<key>.md
-~~~
-
-COMEX je Presentation Composition Layer. Skládá existující aplikační schopnosti do
-stránek, navigace, layoutu a komponent; nerefunduje jejich doménový model ani business
-pravidla.
-
-`on_comex=true` je kandidátní metadata, nikoli důkaz existence stránky, úspěšného
-vygenerování, role-based visibility nebo spustitelnosti.
-
-Pro tvrzení o skutečném UI je třeba rozlišit:
-
-~~~text
-autorský stav        → x-item + saved settings + registr
-odvozená UI projekce → COMEX/CXD
-skutečný stav        → nasazená definice + runtime + role
-~~~
-
-Podrobné kontrakty aplikačních a COMEX karet jsou v
-[application-comex-reference.md](application-comex-reference.md).
-
-## 11. Usage a společný index — návrhový směr
-
-Zdrojový návrh i Replicator počítají se společnou odvozenou mapou použití. Projektová
-capability nevytváří konkurenční databázi ani parser.
-
-Budoucí rodiny mohou být:
-
-~~~text
-docs/reference/usage/
-docs/reference/indexes/
-~~~
-
-Index má podporovat obousměrné hledání, například:
-
-- FDT/segment → přehledy, sloupce, akce, procesy a COMEX stránky;
-- x-item/větev → settings, MTP, nástroje, akce, FDT a UI projekce;
-- akce → vyvolávající UI, další volání, čtené/zapisované typy a proces;
-- stránka/komponenta → backend, FDT, nástroje, modifikátory, šablony a konzumenti.
-
-SQLite nebo jiná databáze je obnovitelná projekce; není zdrojem pravdy a nepatří automaticky
-do Gitu.
+Vlastník generování, databázové schéma, atomický refresh, manifest a pravidla
+verzování binárního souboru v Gitu zůstávají k rozhodnutí s producenty. Tato
+capability FDI nevytváří.
 
 ## 12. Oddělené grafy a typované vztahy
 
