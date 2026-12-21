@@ -16,7 +16,10 @@ Nástroj:
 - zkontroluje základní hranici `docs/` vůči `project/epics/`;
 - ověří tvar existující FDT reference;
 - pokud existuje `documents.jsonl`, zkontroluje explicitní třídy `data/view/pseudo`;
-- inventarizuje kurátorované oblasti `aplikace/datovy-model/procesy/integrace/provoz`;
+- inventarizuje kurátorované oblasti `aplikace/datovy-model/integrace/uzivatelska-prirucka/zadavaci-dokumentace`;
+- kontroluje explicitní publikační výběr a zákaz neveřejných kořenů;
+- přílohy `assets/confluence` rozlišuje od stránek a kategorií menu;
+- ověřuje dostupné producer SHA-256, nemění generované bajty a podporuje flat i vnořený FDT balík;
 - upozorní na kurátorované věcné stránky bez sekce `Zdroje a aktuálnost`;
 - inventarizuje návrhové reference `application/comex/usage/indexes`, ale nevydává je
   za implementovaný kontrakt;

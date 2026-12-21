@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import json
+import hashlib
 import subprocess
 import sys
 import tempfile
@@ -52,6 +53,53 @@ class ProjectDocumentationTool(unittest.TestCase):
         result = run_tool(self.root, "validate")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(before, list(self.root.rglob("*")))
+
+    def publication(self, sections):
+        self.write("docs/_meta/publication.json", json.dumps({"contract":"flexideo-project-documentation-publication/1","sections":sections}))
+
+    def test_private_sections_are_rejected_even_when_explicitly_selected(self):
+        for private in ["internal", "agent-context", "_meta", "project", "missions", "INTERNAL"]:
+            with self.subTest(private=private):
+                self.publication(["aplikace", private])
+                result = run_tool(self.root, "validate")
+                self.assertEqual(result.returncode, 1, result.stdout)
+                self.assertIn("Invalid explicit" if private == "_meta" else "must not be published", result.stdout)
+
+    def test_shared_assignment_and_optional_guide_are_curated(self):
+        self.publication(["aplikace","assets","datovy-model","integrace","reference","uzivatelska-prirucka","zadavaci-dokumentace"])
+        self.write("docs/zadavaci-dokumentace/meeting.md", "# Meeting\n\n## Zdroje a aktuálnost\n")
+        self.write("docs/uzivatelska-prirucka/reader.md", "# Reader\n\n## Zdroje a aktuálnost\n")
+        result = run_tool(self.root, "inventory", "--json")
+        self.assertEqual(result.returncode, 0, result.stdout)
+        report = json.loads(result.stdout)
+        self.assertEqual(report["curated_areas"]["zadavaci-dokumentace"]["markdown_files"],1)
+        self.assertEqual(report["curated_areas"]["uzivatelska-prirucka"]["markdown_files"],1)
+        self.assertFalse(report["publication"]["assets_navigation"])
+
+    def test_asset_markdown_is_not_described_as_a_reader_section(self):
+        self.publication(["assets"])
+        self.write("docs/assets/confluence/README.md", "# Attachment context\n")
+        result = run_tool(self.root, "inventory", "--json")
+        self.assertEqual(result.returncode, 0, result.stdout)
+        report = json.loads(result.stdout)
+        self.assertNotIn("assets",report["curated_areas"])
+        self.assertTrue(any("must not become a web page" in w for w in report["warnings"]))
+
+    def test_changed_generated_bytes_are_rejected(self):
+        self.publication(["reference"])
+        self.write("docs/reference/manifest.json",json.dumps({"sha256":{"pages/1.md":hashlib.sha256(b'original').hexdigest()}}))
+        self.write("docs/reference/pages/1.md","changed")
+        result = run_tool(self.root,"validate")
+        self.assertEqual(result.returncode,1,result.stdout)
+        self.assertIn("differs from producer",result.stdout)
+
+    def test_publication_requires_object_and_safe_section_names(self):
+        for value in [[],{"contract":"flexideo-project-documentation-publication/1","sections":["../internal"]}]:
+            with self.subTest(value=value):
+                self.write("docs/_meta/publication.json",json.dumps(value))
+                result = run_tool(self.root,"validate")
+                self.assertEqual(result.returncode,1,result.stdout)
+                self.assertIn("Invalid explicit",result.stdout)
 
     def test_valid_reference_passes_with_classification_warning(self):
         self.memory()

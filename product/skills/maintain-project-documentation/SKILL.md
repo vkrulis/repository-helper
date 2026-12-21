@@ -10,7 +10,8 @@ description: "Udržuje aktuální projektovou dokumentaci klientské Flexideo ap
 Použijte jej, když je potřeba založit, doplnit, zrevidovat nebo aktualizovat dokumentaci
 **současného stavu klientské aplikace**.
 
-Vždy načtěte [referenční model](references/project-documentation-model.md).
+Vždy načtěte [kmenovou strukturu](references/client-documentation-layout.md)
+a [referenční model](references/project-documentation-model.md).
 Pokud práce zasahuje x-item/settings/akce/procesy, COMEX stránky/komponenty, technické
 karty, usage mapu nebo refresh/coverage, načtěte také
 [detail aplikační a COMEX reference](references/application-comex-reference.md).
@@ -20,8 +21,8 @@ karty, usage mapu nebo refresh/coverage, načtěte také
 1. Pokud existují `project.yaml` a `.project-memory/`, jde o Project Memory. Neměňte jeho
    analytický kontrakt.
 2. `project/epics/EPIC-NNNN/` drží zadání, analýzu, evidence, rozhodnutí a historii změny.
-3. `docs/` popisuje aktuální aplikaci: co existuje, jak je to propojeno a jak se to používá.
-4. Do `docs/` nekopírujte otevřené otázky, checkpointy ani úplné Decision Records.
+3. Autorské aplikační oblasti `docs/` popisují současný stav; `zadavaci-dokumentace/` odděleně sdílí doložené podklady a historii jednání se zadavatelem.
+4. Sdílený zápis není kopií analytického registru: nepřepisujte z něj checkpointy, FAAM stavy, schválení ani Current Truth.
 5. U helper-native projektu dodržte obdobnou hranici vůči `docs/project/`.
 
 ## 2. Rozlišujte kurátorovaný a generovaný obsah
@@ -32,10 +33,16 @@ Kurátorovaný aktuální výklad patří do:
 docs/
 ├── aplikace/
 ├── datovy-model/
-├── procesy/
 ├── integrace/
-└── provoz/
+├── uzivatelska-prirucka/
+└── zadavaci-dokumentace/
 ~~~
+
+`aplikace/` vysvětluje funkční celky konzistentní aplikace, ne platformní moduly.
+`docs/assets/confluence/` jsou jen přílohy bez vlastní navigační sekce. `_meta/`,
+`agent-context/` a `internal/` jsou neveřejné; kalkulace a interní provoz patří
+do `internal/`. Zadávací dokumentace sdílí doložené podklady se zadavatelem,
+ale nenahrazuje schválení ani analytické operace Project Memory.
 
 Generované nebo odvozené technické reference patří pod `docs/reference/` pouze tehdy,
 když mají dohodnutého producenta, manifest/provenance a pravidla refresh.
@@ -71,6 +78,9 @@ Kurátorujte:
 - stavové modely;
 - číselníky;
 - fyzické mapování jen tam, kde pomáhá porozumění.
+
+Uveďte instanci a prostředí. PROD se může lišit od DEV/testovacích a starých
+větví; neověřenou produkci nevydávejte za popsaný skutečný stav.
 
 Podkladové datové FDT berte z explicitní klasifikace producenta nebo ověřené XDS analýzy.
 Pohledové a pseudo typy nejsou automaticky primární business entity.
@@ -152,11 +162,11 @@ Když epic nebo provozní změna mění skutečný stav:
 7. aktualizujte kurátorované `docs/`;
 8. historii ponechte epiku a Gitu.
 
-## 11. Procesy, integrace a provoz
+## 11. Funkční průběhy, integrace a interní provoz
 
 ### Procesy
 
-Popisujte business průběh a explicitně jej mapujte na technické procesní kontejnery/uzly,
+Pod příslušnou oblastí `docs/aplikace/` popisujte business průběh a mapujte jej na technické procesní kontejnery/uzly,
 akce, FDT a UI.
 
 ### Integrace
@@ -166,7 +176,7 @@ akci/službu, chybové chování a provozní dohled.
 
 ### Provoz
 
-Udržujte prostředí, deployment/release, monitoring, joby, zálohy, obnovu, incidenty,
+V `docs/internal/provoz/` udržujte prostředí, deployment/release, monitoring, joby, zálohy, obnovu, incidenty,
 troubleshooting a rollback. Rozlišujte definováno/vydáno/nasazeno.
 
 ## 12. Kvalita kurátorované stránky

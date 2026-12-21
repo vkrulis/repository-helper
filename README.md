@@ -51,6 +51,12 @@ v dalších projektech stejného uživatele na počítači už ji zadávat nemus
 
 ## Dokumentační capability
 
+Kmenová struktura `docs/` klientských projektů se řídí
+[standardem přijatým podle Wonderland 21. 12. 2026](product/references/client-documentation-layout.md).
+Rozlišuje funkční oblasti, datový model instancí, integrace, producentem řízenou
+referenci, volitelnou příručku a sdílené zadávací podklady; přílohy nemají vlastní
+menu a interní části zůstávají mimo web.
+
 Obecná správa Markdownu je ve volitelné [documentation-management](product/references/documentation-management-capability.md).
 Obsah vlastní cílový projekt, helper skills a nástroje; Projects vlastní autorizovaný web.
 Instalace `repository_architecture.py install-capability <target> --name documentation-management`

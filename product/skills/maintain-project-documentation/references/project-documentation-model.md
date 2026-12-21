@@ -1,5 +1,10 @@
 # Referenční model projektové dokumentace Flexideo
 
+Kmenové členění a publikační hranice autoritativně určuje
+[standard přijatý 21. 12. 2026](client-documentation-layout.md).
+Níže uvedená technická pravidla jej doplňují; provoz patří do neveřejné
+interní oblasti a business průběhy k funkčním oblastem aplikace.
+
 ## 1. Účel a základní hranice
 
 Projektová dokumentace odpovídá na otázku:
@@ -23,14 +28,18 @@ docs/
 ├── index.md
 ├── aplikace/
 ├── datovy-model/
-├── procesy/
 ├── integrace/
-├── provoz/
+├── uzivatelska-prirucka/
+├── zadavaci-dokumentace/
+├── assets/confluence/
+├── internal/
 └── reference/
 ~~~
 
-`docs/` je sdílená aktuální dokumentace celé aplikace napříč epiky. Není to archiv etap.
-Historii drží Git a Project Memory.
+`docs/` je sdílená čtenářská dokumentace celé aplikace napříč epiky. Aplikační
+výklad popisuje současný stav; zadávací oblast samostatně uchovává sdílené
+podklady a označenou historii jednání. Analytickou historii a schválení řídí
+Git a Project Memory, nikoli pouhá publikace stránky.
 
 ## 2. Integrační rozhodnutí po revizi návrhu z XDS authoringu
 
@@ -52,9 +61,9 @@ docs/
 ├── index.md
 ├── aplikace/
 ├── datovy-model/
-├── procesy/
 ├── integrace/
-└── provoz/
+├── uzivatelska-prirucka/
+└── zadavaci-dokumentace/
 ~~~
 
 Tato část vysvětluje účel, business význam, scénáře, odpovědnosti, výjimky,
@@ -150,7 +159,10 @@ běžná editace autorské stránky ji nespouští. Replicator již při FDT pou
 selektivní tvorbu změněných Markdownů s úplným indexem a manifestem.
 `docs/datovy-model/**` je autorský, editovatelný výklad, který na tuto referenci
 odkazuje. Výchozí publikační výběr šablony tvoří `docs/index.md` a sekce
-`aplikace`, `datovy-model`, `procesy`, `integrace`, `provoz`, `reference`.
+`aplikace`, `assets`, `datovy-model`, `integrace`, `reference`,
+`uzivatelska-prirucka`, `zadavaci-dokumentace`. `assets` obsahuje pouze
+přílohy bez stránek a navigační sekce. `_meta`, `agent-context` a `internal`
+jsou vždy neveřejné.
 Projekt může výběr výslovně upravit v `docs/_meta/publication.json` pomocí
 kontraktu `flexideo-project-documentation-publication/1` a pole `sections`.
 Jiné oblasti `docs/` se bez této volby nevydávají.
@@ -189,6 +201,9 @@ labelu.
 ## 7. `docs/datovy-model/`
 
 Tato oblast není ruční kopií XDS.
+
+Uvádí účel struktur a doložený stav konkrétních instancí, zejména produkce.
+Odlišné DEV/testovací a historické větve se nesmějí vydávat za obsah PROD.
 
 Doporučené stránky:
 

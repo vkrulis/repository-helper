@@ -7,6 +7,11 @@
 
 ## Účel
 
+Od 21. 12. 2026 platí kmenová struktura klientských docs ze skillu
+`maintain-project-documentation/references/client-documentation-layout.md`,
+přijatá vlastníkem podle Wonderland. Nahrazuje starší samostatné čtenářské
+kořeny procesy/provoz; nemění analytiku Memory ani kontrakty producentů reference.
+
 Capability `project-documentation` přidává do klientského projektu přenositelný postup pro
 udržování **aktuální dokumentace skutečně existující aplikace**. Nenahrazuje zadání,
 analýzu ani prováděcí historii.

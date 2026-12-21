@@ -1,5 +1,12 @@
 # Testování helperu
 
+## Kmenová klientská dokumentace — 2026-12-21
+
+`product/tests/test_project_documentation_tool.py` ověřuje publikační soukromí,
+explicitní canonical oblasti, assets bez navigačních stránek a integritu původních
+producer SHA. Kolekce Project Memory hlídá přesný allowlist distribuovaného
+dokumentačního skillu včetně autoritativního standardu struktury.
+
 ## Authoring feedback
 
 `product/tests/test_authoring_feedback.py` používá pouze standardní knihovnu a dočasný

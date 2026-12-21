@@ -77,6 +77,7 @@ CAPABILITY_BUNDLES = {
         ".agents/skills/maintain-project-documentation/SKILL.md",
         ".agents/skills/maintain-project-documentation/agents/openai.yaml",
         ".agents/skills/maintain-project-documentation/references/project-documentation-model.md",
+        ".agents/skills/maintain-project-documentation/references/client-documentation-layout.md",
         ".agents/skills/maintain-project-documentation/references/application-comex-reference.md",
         "toolkit/skills/maintain-project-documentation/README.md",
         "toolkit/skills/maintain-project-documentation/project_documentation.py",
@@ -215,6 +216,10 @@ CAPABILITY_RULES = {
         "Aktuální dokumentaci klientské aplikace udržujte skillem "
         "`maintain-project-documentation`. V Project Memory patří současný výklad do "
         "`docs/`, zatímco zadání, evidence a historie změny zůstávají v `project/epics/`. "
+        "Kmenovou strukturu určuje reference client-documentation-layout.md tohoto skillu: "
+        "aplikace, datovy-model, integrace, reference, volitelná uzivatelska-prirucka "
+        "a zadavaci-dokumentace; assets/confluence jsou pouze přílohy bez menu. "
+        "_meta, agent-context a internal jsou neveřejné. "
         "Generovanou FDT referenci pod `docs/reference/fdt/` ručně neupravujte a XDS, "
         "intranetové settings ani COMEX nepřepisujte jen z dokumentačního nálezu.",
     ),

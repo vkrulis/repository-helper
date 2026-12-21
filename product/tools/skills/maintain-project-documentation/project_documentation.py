@@ -4,12 +4,21 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import re
 from pathlib import Path
 
-CURATED_AREAS = ("aplikace", "datovy-model", "procesy", "integrace", "provoz")
+CURATED_AREAS = ("aplikace", "datovy-model", "integrace", "uzivatelska-prirucka", "zadavaci-dokumentace")
+PRIVATE_AREAS = {"_meta", "agent-context", "internal", "project", "missions"}
+CANONICAL_AREAS = PRIVATE_AREAS - {"project", "missions"} | set(CURATED_AREAS) | {"assets", "reference"}
+ATTACHMENT_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".pdf"}
 REFERENCE_FAMILIES = {
     "fdt": "implemented",
+    "tables": "producer-contract-required",
+    "actions": "producer-contract-required",
+    "processes": "producer-contract-required",
+    "pages": "producer-contract-required",
     "application": "proposal",
     "comex": "proposal",
     "usage": "proposal",
@@ -47,7 +56,8 @@ def safe_relative(value: str) -> bool:
 
 
 def validate_fdt_reference(root: Path, errors: list[str], warnings: list[str]) -> dict:
-    fdt_root = root / "docs/reference/fdt"
+    reference = root / "docs/reference"
+    fdt_root = reference if (reference / "manifest.json").is_file() else reference / "fdt"
     info = {"present": fdt_root.is_dir(), "documents": 0, "classes": {}}
     if not fdt_root.exists():
         return info
@@ -179,10 +189,7 @@ def validate(root: Path) -> tuple[list[str], list[str], dict]:
     version = read_memory_version(root)
 
     if memory and (docs / "project").exists():
-        errors.append(
-            "Project Memory must not contain helper-native docs/project; "
-            "analytical scope belongs to project/epics/."
-        )
+        errors.append("Project Memory must not contain helper-native docs/project; analytical scope belongs to project/epics/.")
 
     if docs.exists() and not docs.is_dir():
         errors.append("docs must be a directory")
@@ -199,6 +206,7 @@ def validate(root: Path) -> tuple[list[str], list[str], dict]:
     curated = validate_curated_pages(root, warnings)
     fdt = validate_fdt_reference(root, errors, warnings)
     references = validate_proposed_reference_families(root, warnings)
+    publication = validate_publication(root, errors, warnings)
 
     report = {
         "project_memory": memory,
@@ -207,8 +215,56 @@ def validate(root: Path) -> tuple[list[str], list[str], dict]:
         "curated_areas": curated,
         "reference_families": references,
         "fdt_reference": fdt,
+        "publication": publication,
+        "standard_roots": sorted(CANONICAL_AREAS),
     }
     return errors, warnings, report
+
+
+def validate_publication(root: Path, errors: list[str], warnings: list[str]) -> dict:
+    """Check privacy and attachment boundaries without publishing or modifying files."""
+    docs = root / "docs"
+    manifest = docs / "_meta/publication.json"
+    if not manifest.is_file():
+        return {"present": False, "sections": []}
+    try:
+        policy = json.loads(manifest.read_text(encoding="utf-8-sig"))
+    except (OSError, ValueError) as exc:
+        errors.append(f"Invalid publication.json: {exc}")
+        return {"present": True, "sections": []}
+    sections = policy.get("sections") if isinstance(policy, dict) else None
+    if not isinstance(policy, dict) or policy.get("contract") != "flexideo-project-documentation-publication/1" or not isinstance(sections, list) or not sections or not all(isinstance(s, str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", s) for s in sections):
+        errors.append("Invalid explicit documentation publication contract/sections")
+        return {"present": True, "sections": []}
+    if len(set(s.lower() for s in sections)) != len(sections) or any(s in {".", "..", "index"} for s in sections):
+        errors.append("Duplicate or unsafe documentation publication section")
+    for section in sections:
+        if section.lower().removesuffix(".md") in PRIVATE_AREAS:
+            errors.append(f"Private docs section must not be published: {section}")
+        elif section not in CANONICAL_AREAS:
+            warnings.append(f"Legacy documentation section requires reviewed migration: {section}")
+    assets = docs / "assets"
+    for page in assets.rglob("*.md") if assets.exists() else ():
+        warnings.append(f"{page.relative_to(root).as_posix()} is attachment context only; it must not become a web page or sidebar category")
+    for name in ("reference", "references"):
+        producer = docs / name / "manifest.json"
+        if producer.is_file():
+            try:
+                data = json.loads(producer.read_text(encoding="utf-8-sig"))
+                digests = data.get("sha256", {})
+                if not isinstance(digests, dict):
+                    raise ValueError("producer sha256 must be an object")
+                if name in sections and not digests and any(producer.parent.rglob("*.md")):
+                    errors.append(f"Published generated reference requires producer SHA-256 metadata: docs/{name}")
+                for relative, expected in digests.items():
+                    if not safe_relative(relative):
+                        raise ValueError("unsafe producer-owned path")
+                    file = producer.parent / relative
+                    if not file.resolve().is_relative_to(producer.parent.resolve()) or file.is_symlink() or not file.is_file() or hashlib.sha256(file.read_bytes()).hexdigest() != expected:
+                        errors.append(f"Generated reference differs from producer: docs/{name}/{relative}")
+            except (OSError, ValueError, TypeError) as exc:
+                errors.append(f"Invalid producer manifest docs/{name}/manifest.json: {exc}")
+    return {"present": True, "sections": sections, "assets_navigation": False}
 
 
 def inventory(root: Path) -> dict:
